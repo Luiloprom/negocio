@@ -6,6 +6,8 @@ import lombok.Data;
 @AllArgsConstructor
 @Data
 public class Vendedor implements Runnable {
+    private final String MSG_ERROR = "El vendedor $s no a podido vender la obra $d";
+
     private Exposicion exposicion;
     private String nombre;
     private int numObras;
@@ -16,7 +18,7 @@ public class Vendedor implements Runnable {
             try {
                 exposicion.vender(nombre, i);
             } catch (InterruptedException e) {
-                e.printStackTrace();
+                System.out.println(String.format(MSG_ERROR, nombre, i));
             }
         }
     }

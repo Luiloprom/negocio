@@ -9,23 +9,21 @@ public class Exposicion {
     private int numObras = 0;
 
     public synchronized void exponer(String nombre, int numObra) throws InterruptedException {
-        if (numObras == MAX_OBRAS) {
+        while (numObras == MAX_OBRAS) {
             wait();
-        } else {
-            numObras++;
-            notify();
-            System.out.println(String.format(MSG_EXPONER, nombre, numObra));
-        }
+        } 
+        numObras++;
+        notify();
+        System.out.println(String.format(MSG_EXPONER, nombre, numObra));
     }
 
     public synchronized void vender(String nombre, int numObra) throws InterruptedException {
-        if (numObras == MIN_OBRAS) {
+        while (numObras == MIN_OBRAS) {
             wait();
-        } else {
-            numObras--;
-            notify();
-            System.out.println(String.format(MSG_VENDER, nombre, numObra));
         }
+        numObras--;
+        notify();
+        System.out.println(String.format(MSG_VENDER, nombre, numObra));
     }
 
 }
