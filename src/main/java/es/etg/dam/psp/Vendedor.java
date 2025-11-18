@@ -1,22 +1,24 @@
 package es.etg.dam.psp;
 
-public class Vendedor implements Runnable{
-    private Exposicion exposicion;
+import lombok.AllArgsConstructor;
+import lombok.Data;
 
-    public Vendedor(Exposicion exposicion){
-        this.exposicion = exposicion;
-    }
+@AllArgsConstructor
+@Data
+public class Vendedor implements Runnable {
+    private Exposicion exposicion;
+    private String nombre;
+    private int numObras;
 
     @Override
-    public void run(){
-        while (true) { 
+    public void run() {
+        for (int i = 0; i <= numObras; i++) {
             try {
-                Thread.sleep(500);
-                exposicion.vender();
+                exposicion.vender(nombre, i);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
         }
     }
-    
+
 }

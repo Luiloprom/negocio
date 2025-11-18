@@ -1,17 +1,20 @@
 package es.etg.dam.psp;
 
-public class Alfarero implements Runnable{
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+@Data
+@AllArgsConstructor
+public class Alfarero implements Runnable {
     private Exposicion exposicion;
-    
-    public Alfarero(Exposicion exposicion){
-        this.exposicion = exposicion;
-    }
+    private String nombre;
+    private int numObras;
 
     @Override
-    public void run(){
-        while (true) { 
-            try {                
-                exposicion.exponer();
+    public void run() {
+        for (int i = 0; i <= numObras; i++) {
+            try {
+                exposicion.exponer(nombre, i);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
