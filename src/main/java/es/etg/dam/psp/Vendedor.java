@@ -17,9 +17,7 @@ public class Vendedor implements Runnable {
     public void run() {
         for (int i = 1; i <= numObras; i++) {
             try {
-                exposicion.semaphore.acquire();
                 exposicion.vender(nombre, i);
-                exposicion.semaphore.release();
             } catch (InterruptedException e) {
                 System.out.println(String.format(MSG_ERROR, nombre, i));
             }
