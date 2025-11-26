@@ -6,6 +6,7 @@ import java.util.List;
 public class App {
 
     private static final String MSG_FINAL = "En total se han expuesto y vendido %d obras";
+
     private static final String MSG_HILOS = "Todos los hilos han terminado correctamente";
     private static final String MSG_ERROR_HILOS = "A ocurrido un error al esperar los hilos";
 
